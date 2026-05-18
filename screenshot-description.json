@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "This is a professional medical website for \"Sradha Women Care,\" a women's healthcare clinic specializing in obstetrics and gynaecology. Here's a detailed breakdown of the page:\n\n**Header Section:**\n- Logo on the left with \"Sradha Women Care\" text\n- Navigation menu with 7 items: Home (highlighted in pink), About, Obstetrics (dropdown), Gynaecology (dropdown), Surgeries (dropdown), Gallery, Contact\n- Clean white background with blue text for navigation items\n\n**Hero Section:**\n- Left side: Large blue heading \"Care & Compassion for Women\"\n- Subheading \"By Dr. SradhaJali Maharana (Gynaecologist & Obstetrician)\"\n- Blue \"Book an Appointment\" button\n- Right side: Professional photo of Dr. Maharana in white coat with stethoscope\n\n**About Us Section:**\n- Left: Image of medical staff in surgical attire with equipment\n- Right: \"About Us\" heading, \"We Are Committed to Excellence\" subheading\n- Paragraph describing Dr. Maharana's 20 years of experience and qualifications\n- Blue \"Read More\" button\n\n**Our Services Section:**\n- Heading \"Dedicated and Personalized Care\"\n- Three equal-width service boxes with light purple backgrounds\n- Each box has \"Learn More\" link with arrow\n- Currently empty placeholder content in the boxes\n\n**FAQs Section:**\n- \"Frequently Asked Questions\" heading\n- Two columns of expandable FAQ items with plus icons\n- Questions include consultation fees, doctor availability, services provided, etc.\n- Each item has a right arrow indicating expandable content\n\n**Reviews Section:**\n- \"What Our Patients Say About Us\" heading\n- Light blue background\n- Patient testimonials with:\n  - Profile photos\n  - Names and review dates\n  - Star ratings (5 stars)\n  - Review text\n  - \"review us on Google\" button\n- Navigation arrows for scrolling through reviews\n\n**Footer Section:**\n- Blue \"Book Appointment\" button\n- Left column: Clinic logo, brief description, contact methods (Call, WhatsApp, Mail)\n- Clinic consultation timings listed by day\n- Middle column: \"Quick Links\" with 6 items (Pregnancy Care, Gynaecology, etc.)\n- Right column: \"Locate Us\" with address and social media icons\n- Copyright notice at bottom\n\n**Design Elements:**\n- Color scheme: White background with blue accents and pink highlights\n- Clean, professional medical aesthetic\n- Responsive layout with clear section divisions\n- Consistent use of blue for buttons and links\n- Professional imagery throughout\n- Well-organized information hierarchy\n- Mobile-friendly design with appropriate spacing\n\nThe website effectively communicates the clinic's focus on women's healthcare while providing essential information about services, the doctor, and patient experiences.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1779101799,
+  "id": "202605181856189b563f0d76e94fb0",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202605181856189b563f0d76e94fb0",
+  "usage": {
+    "completion_tokens": 593,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 6114,
+    "prompt_tokens_details": {
+      "cached_tokens": 6
+    },
+    "total_tokens": 6707
+  }
+}

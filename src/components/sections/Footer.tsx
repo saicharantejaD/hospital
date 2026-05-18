@@ -1,0 +1,196 @@
+"use client";
+
+import Image from "next/image";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Facebook,
+  Instagram,
+  Youtube,
+  ArrowUp,
+  Heart,
+} from "lucide-react";
+
+const quickLinks = [
+  { label: "General Medicine", href: "#services" },
+  { label: "Diagnostics & Lab", href: "#services" },
+  { label: "Preventive Checkups", href: "#services" },
+  { label: "Surgical Care", href: "#services" },
+  { label: "FAQs", href: "#faq" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "About Us", href: "#about" },
+];
+
+export default function Footer() {
+  const handleNavClick = (href: string) => {
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <footer className="bg-gray-900 text-gray-300 relative">
+      {/* Main Footer */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+          {/* Brand */}
+          <div className="space-y-6">
+            <div className="flex items-center gap-3">
+              <Image
+                src="/logo.png"
+                alt="Sharvex Health Care"
+                width={160}
+                height={45}
+                className="h-10 w-auto brightness-0 invert"
+              />
+            </div>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              Sharvex Health Care is a premier healthcare facility committed to
+              providing comprehensive medical services with personalized
+              attention and clinical excellence.
+            </p>
+            <div className="flex items-center gap-3">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors"
+                aria-label="YouTube"
+              >
+                <Youtube className="w-5 h-5" />
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-6 font-[family-name:var(--font-inter)]">
+              Quick Links
+            </h3>
+            <ul className="space-y-3">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(link.href);
+                    }}
+                    className="text-gray-400 hover:text-teal-400 transition-colors text-sm flex items-center gap-2 group"
+                  >
+                    <span className="w-1 h-1 bg-teal-500 rounded-full group-hover:w-2 transition-all" />
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-6 font-[family-name:var(--font-inter)]">
+              Contact Info
+            </h3>
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-teal-400 flex-shrink-0 mt-0.5" />
+                <div>
+                  <a
+                    href="tel:+918977507427"
+                    className="hover:text-teal-400 transition-colors text-sm"
+                  >
+                    +91 89775 07427
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-teal-400 flex-shrink-0 mt-0.5" />
+                <a
+                  href="mailto:sharvexhealthcare@gmail.com"
+                  className="hover:text-teal-400 transition-colors text-sm"
+                >
+                  sharvexhealthcare@gmail.com
+                </a>
+              </div>
+              <div className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-teal-400 flex-shrink-0 mt-0.5" />
+                <div className="text-sm">
+                  <p>Mon - Sat: 8 AM - 8 PM</p>
+                  <p>Sunday: 8 AM - 2 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Locate Us */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-6 font-[family-name:var(--font-inter)]">
+              Locate Us
+            </h3>
+            <div className="flex items-start gap-3 mb-6">
+              <MapPin className="w-5 h-5 text-teal-400 flex-shrink-0 mt-0.5" />
+              <p className="text-gray-400 text-sm leading-relaxed">
+                HUDA Colony, Manjeera Pipeline Road, Chanda Nagar, Hyderabad -
+                500050, Telangana, India
+              </p>
+            </div>
+            {/* Map embed placeholder */}
+            <div className="rounded-xl overflow-hidden border border-gray-700 h-40 bg-gray-800 flex items-center justify-center">
+              <a
+                href="https://maps.google.com/?q=Chanda+Nagar+Hyderabad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-teal-400 hover:text-teal-300 transition-colors text-sm"
+              >
+                <MapPin className="w-4 h-4" />
+                View on Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="border-t border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-gray-500 text-sm text-center sm:text-left">
+            © {new Date().getFullYear()} Sharvex Health Care. All rights
+            reserved. Made with{" "}
+            <Heart className="w-3 h-3 inline text-red-500 fill-red-500" /> for
+            better healthcare.
+          </p>
+          <button
+            onClick={scrollToTop}
+            className="w-10 h-10 bg-teal-600 hover:bg-teal-700 rounded-full flex items-center justify-center transition-colors shadow-lg"
+            aria-label="Scroll to top"
+          >
+            <ArrowUp className="w-5 h-5 text-white" />
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+}
