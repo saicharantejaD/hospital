@@ -1,12 +1,11 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, MouseEvent } from "react";
 import Image from "next/image";
 import { X, Stethoscope, Heart, Syringe, Microscope, UserRound, Building2, Baby, ScanEye } from "lucide-react";
 
 const galleryImages = [
-  // Doctors
   {
     src: "/images/doctor1.png",
     alt: "Dr. Ramesh Kumar - Senior Consultant Physician",
@@ -63,7 +62,6 @@ const galleryImages = [
     info: "Team of Board-Certified Specialists",
     icon: UserRound,
   },
-  // Facility
   {
     src: "/images/facility1.png",
     alt: "Modern Clinic Reception & Waiting Area",
@@ -85,7 +83,6 @@ const galleryImages = [
     info: "Well-Equipped Consultation Chambers",
     icon: Building2,
   },
-  // Services
   {
     src: "/images/service-surgery.png",
     alt: "Advanced Surgical & Operation Theater",
@@ -115,6 +112,86 @@ const categories = [
   { id: "facility", label: "Facility" },
   { id: "services", label: "Services" },
 ];
+
+function GalleryCard({ image, index, isInView, onClick }: { image: typeof galleryImages[0]; index: number; isInView: boolean; onClick: () => void }) {
+  const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateY = ((x - centerX) / centerX) * 6;
+    const rotateX = ((centerY - y) / centerY) * 6;
+
+    setTiltStyle({
+      transform: `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`,
+      transition: "transform 0.2s cubic-bezier(0.03, 0.98, 0.52, 0.99)",
+      transformStyle: "preserve-3d",
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTiltStyle({
+      transform: "perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
+      transition: "transform 0.5s cubic-bezier(0.03, 0.98, 0.52, 0.99)",
+    });
+    setIsHovered(false);
+  };
+
+  return (
+    <motion.div
+      key={`gallery-${index}`}
+      className="perspective-1000"
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={isInView ? { opacity: 1, scale: 1 } : {}}
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+    >
+      <div
+        className="group relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg cursor-pointer aspect-[4/3] shine-3d"
+        style={tiltStyle}
+        onMouseMove={handleMouseMove}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={handleMouseLeave}
+        onClick={onClick}
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          className="object-cover group-hover:scale-110 transition-transform duration-700"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-teal-900/70 via-teal-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+        {/* 3D floating icon badge */}
+        <div
+          className="absolute top-2 sm:top-3 right-2 sm:right-3 w-7 h-7 sm:w-9 sm:h-9 bg-white/90 backdrop-blur-sm rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-md group-hover:scale-110"
+          style={{ transformStyle: "preserve-3d", transform: isHovered ? "translateZ(40px)" : "translateZ(0px)", transition: "transform 0.3s ease, opacity 0.3s ease" }}
+        >
+          <image.icon className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-teal-600" />
+        </div>
+
+        {/* Info overlay with 3D depth */}
+        <div
+          className="absolute bottom-0 left-0 right-0 p-2.5 sm:p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-300"
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          <p className="text-white font-semibold text-[10px] sm:text-sm leading-tight" style={{ transform: isHovered ? "translateZ(30px)" : "translateZ(0px)", transition: "transform 0.3s ease 0.1s" }}>
+            {image.alt}
+          </p>
+          <p className="text-teal-200 text-[8px] sm:text-xs mt-0.5 sm:mt-1" style={{ transform: isHovered ? "translateZ(20px)" : "translateZ(0px)", transition: "transform 0.3s ease 0.15s" }}>
+            {image.info}
+          </p>
+        </div>
+
+        {/* 3D border glow on hover */}
+        <div className="absolute inset-0 rounded-xl sm:rounded-2xl border-2 border-teal-400/0 group-hover:border-teal-400/30 transition-all duration-300 pointer-events-none" />
+      </div>
+    </motion.div>
+  );
+}
 
 export default function Gallery() {
   const ref = useRef(null);
@@ -159,10 +236,10 @@ export default function Gallery() {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+              className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
                 activeCategory === cat.id
-                  ? "bg-teal-600 text-white shadow-lg shadow-teal-200"
-                  : "bg-white text-gray-600 hover:bg-teal-50 hover:text-teal-600 border border-gray-200"
+                  ? "bg-teal-600 text-white shadow-lg shadow-teal-200 scale-105"
+                  : "bg-white text-gray-600 hover:bg-teal-50 hover:text-teal-600 border border-gray-200 hover:border-teal-300 hover:scale-105"
               }`}
             >
               {cat.label}
@@ -170,34 +247,16 @@ export default function Gallery() {
           ))}
         </motion.div>
 
-        {/* Gallery Grid */}
+        {/* Gallery Grid with 3D Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {filteredImages.map((image, index) => (
-            <motion.div
+            <GalleryCard
               key={`${activeCategory}-${index}`}
-              className="group relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg cursor-pointer aspect-[4/3]"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
+              image={image}
+              index={index}
+              isInView={isInView}
               onClick={() => setSelectedImage(image.src)}
-            >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                className="object-cover group-hover:scale-110 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-teal-900/70 via-teal-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              {/* Icon badge */}
-              <div className="absolute top-2 sm:top-3 right-2 sm:right-3 w-7 h-7 sm:w-9 sm:h-9 bg-white/90 backdrop-blur-sm rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-md">
-                <image.icon className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-teal-600" />
-              </div>
-              {/* Info overlay */}
-              <div className="absolute bottom-0 left-0 right-0 p-2.5 sm:p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                <p className="text-white font-semibold text-[10px] sm:text-sm leading-tight">{image.alt}</p>
-                <p className="text-teal-200 text-[8px] sm:text-xs mt-0.5 sm:mt-1">{image.info}</p>
-              </div>
-            </motion.div>
+            />
           ))}
         </div>
       </div>
@@ -219,9 +278,11 @@ export default function Gallery() {
           </button>
           <motion.div
             className="relative max-w-4xl max-h-[80vh] w-full"
-            initial={{ scale: 0.8 }}
-            animate={{ scale: 1 }}
+            initial={{ scale: 0.8, rotateY: -15 }}
+            animate={{ scale: 1, rotateY: 0 }}
+            transition={{ duration: 0.5, type: "spring", damping: 20 }}
             onClick={(e) => e.stopPropagation()}
+            style={{ perspective: "1000px" }}
           >
             <Image
               src={selectedImage}
@@ -230,7 +291,6 @@ export default function Gallery() {
               height={800}
               className="w-full h-full object-contain rounded-lg"
             />
-            {/* Show image info in lightbox */}
             {galleryImages.find((img) => img.src === selectedImage) && (
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 sm:p-6 rounded-b-lg">
                 <p className="text-white font-semibold text-sm sm:text-lg">

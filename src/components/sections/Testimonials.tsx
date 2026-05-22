@@ -55,6 +55,7 @@ export default function Testimonials() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [currentPage, setCurrentPage] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const itemsPerPage = 3;
   const totalPages = Math.ceil(testimonials.length / itemsPerPage);
@@ -118,7 +119,7 @@ export default function Testimonials() {
           </div>
         </motion.div>
 
-        {/* Testimonial Cards */}
+        {/* Testimonial Cards with 3D hover */}
         <div
           className="relative"
           onMouseEnter={() => setIsAutoPlaying(false)}
@@ -128,66 +129,95 @@ export default function Testimonials() {
             {currentTestimonials.map((testimonial, index) => (
               <motion.div
                 key={`${currentPage}-${index}`}
-                className="bg-white rounded-xl sm:rounded-2xl p-5 sm:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow relative"
+                className="perspective-1500"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.15 }}
               >
-                {/* Quote icon */}
-                <div className="absolute top-4 sm:top-6 right-4 sm:right-6">
-                  <Quote className="w-6 h-6 sm:w-8 sm:h-8 text-teal-100" />
-                </div>
-
-                {/* Stars */}
-                <div className="flex items-center gap-0.5 sm:gap-1 mb-3 sm:mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
-                        i < testimonial.rating
-                          ? "text-amber-400 fill-amber-400"
-                          : "text-gray-200"
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                {/* Text */}
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 line-clamp-4">
-                  {testimonial.text}
-                </p>
-
-                {/* Author */}
-                <div className="flex items-center gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-gray-100">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-teal-100">
-                    <Image
-                      src={testimonial.avatar}
-                      alt={testimonial.name}
-                      width={40}
-                      height={40}
-                      className="w-full h-full object-cover"
-                    />
+                <motion.div
+                  className="bg-white rounded-xl sm:rounded-2xl p-5 sm:p-8 shadow-lg border border-gray-100 hover:border-teal-200 relative h-full"
+                  whileHover={{
+                    rotateY: 2,
+                    rotateX: -2,
+                    scale: 1.02,
+                    boxShadow: "0 25px 50px -12px rgba(13, 148, 136, 0.2), 0 0 0 1px rgba(13, 148, 136, 0.1)",
+                  }}
+                  transition={{ duration: 0.3, type: "spring", stiffness: 300, damping: 20 }}
+                  style={{ transformStyle: "preserve-3d" }}
+                  onHoverStart={() => setHoveredIndex(index)}
+                  onHoverEnd={() => setHoveredIndex(null)}
+                >
+                  {/* Quote icon with 3D float */}
+                  <div
+                    className="absolute top-4 sm:top-6 right-4 sm:right-6 transition-transform duration-300"
+                    style={{ transform: hoveredIndex === index ? "translateZ(30px)" : "translateZ(0px)", transition: "transform 0.3s ease" }}
+                  >
+                    <Quote className="w-6 h-6 sm:w-8 sm:h-8 text-teal-100" />
                   </div>
-                  <div>
-                    <p className="font-semibold text-gray-900 text-xs sm:text-sm">
-                      {testimonial.name}
-                    </p>
-                    <p className="text-gray-400 text-[10px] sm:text-xs">{testimonial.date}</p>
+
+                  {/* Stars */}
+                  <div className="flex items-center gap-0.5 sm:gap-1 mb-3 sm:mb-4">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 ${
+                          i < testimonial.rating
+                            ? "text-amber-400 fill-amber-400"
+                            : "text-gray-200"
+                        }`}
+                        style={{
+                          transform: hoveredIndex === index ? "translateZ(20px) scale(1.1)" : "translateZ(0px) scale(1)",
+                          transition: `transform 0.3s ease ${i * 0.05}s`,
+                        }}
+                      />
+                    ))}
                   </div>
-                </div>
+
+                  {/* Text */}
+                  <p
+                    className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 line-clamp-4"
+                    style={{ transformStyle: "preserve-3d", transform: hoveredIndex === index ? "translateZ(15px)" : "translateZ(0px)", transition: "transform 0.3s ease" }}
+                  >
+                    {testimonial.text}
+                  </p>
+
+                  {/* Author */}
+                  <div
+                    className="flex items-center gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-gray-100"
+                    style={{ transformStyle: "preserve-3d", transform: hoveredIndex === index ? "translateZ(25px)" : "translateZ(0px)", transition: "transform 0.3s ease" }}
+                  >
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-teal-100 transition-all duration-300 group-hover:ring-teal-300 group-hover:ring-4">
+                      <Image
+                        src={testimonial.avatar}
+                        alt={testimonial.name}
+                        width={40}
+                        height={40}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-gray-900 text-xs sm:text-sm">
+                        {testimonial.name}
+                      </p>
+                      <p className="text-gray-400 text-[10px] sm:text-xs">{testimonial.date}</p>
+                    </div>
+                  </div>
+                </motion.div>
               </motion.div>
             ))}
           </div>
 
           {/* Navigation */}
           <div className="flex items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
-            <button
+            <motion.button
               onClick={prevPage}
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-teal-50 hover:border-teal-300 transition-colors"
               aria-label="Previous testimonials"
+              whileHover={{ scale: 1.1, rotateZ: -5 }}
+              whileTap={{ scale: 0.95 }}
             >
               <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
-            </button>
+            </motion.button>
 
             <div className="flex items-center gap-1.5 sm:gap-2">
               {Array.from({ length: totalPages }).map((_, i) => (
@@ -204,13 +234,15 @@ export default function Testimonials() {
               ))}
             </div>
 
-            <button
+            <motion.button
               onClick={nextPage}
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-teal-50 hover:border-teal-300 transition-colors"
               aria-label="Next testimonials"
+              whileHover={{ scale: 1.1, rotateZ: 5 }}
+              whileTap={{ scale: 0.95 }}
             >
               <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>

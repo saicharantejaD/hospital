@@ -277,3 +277,193 @@ html {
 .text-balance {
   text-wrap: balance;
 }
+
+/* ========== 3D Animation Utilities ========== */
+
+/* 3D perspective container */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.perspective-1500 {
+  perspective: 1500px;
+}
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+/* Preserve 3D for children */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* 3D card glow effect on hover */
+.card-3d-glow {
+  position: relative;
+  overflow: hidden;
+}
+.card-3d-glow::before {
+  content: '';
+  position: absolute;
+  top: var(--mouse-y, 50%);
+  left: var(--mouse-x, 50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.15) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.card-3d-glow:hover::before {
+  opacity: 1;
+}
+
+/* 3D shine effect */
+.shine-3d {
+  position: relative;
+  overflow: hidden;
+}
+.shine-3d::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 70%
+  );
+  transform: translateX(-100%) rotate(0deg);
+  transition: none;
+  pointer-events: none;
+  z-index: 2;
+}
+.shine-3d:hover::after {
+  animation: shine-sweep 0.6s ease-out forwards;
+}
+
+@keyframes shine-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* 3D depth shadow on hover */
+.shadow-3d-hover {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.shadow-3d-hover:hover {
+  box-shadow:
+    0 20px 40px -12px rgba(13, 148, 136, 0.25),
+    0 8px 16px -8px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(13, 148, 136, 0.1);
+}
+
+/* 3D floating animation */
+@keyframes float-3d {
+  0%, 100% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotateX(2deg) rotateY(2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotateX(0deg) rotateY(-1deg);
+  }
+  75% {
+    transform: translateY(-10px) rotateX(-2deg) rotateY(1deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float-3d 6s ease-in-out infinite;
+}
+
+/* 3D flip card */
+.flip-card-3d {
+  perspective: 1000px;
+}
+.flip-card-inner {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-card-3d:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front,
+.flip-card-back {
+  backface-visibility: hidden;
+}
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* 3D button press effect */
+.btn-3d {
+  transition: all 0.15s ease;
+  transform: translateY(0) translateZ(0);
+  box-shadow:
+    0 4px 0 0 rgba(13, 148, 136, 0.6),
+    0 8px 16px -4px rgba(13, 148, 136, 0.3);
+}
+.btn-3d:hover {
+  transform: translateY(-2px) translateZ(0);
+  box-shadow:
+    0 6px 0 0 rgba(13, 148, 136, 0.6),
+    0 12px 20px -4px rgba(13, 148, 136, 0.3);
+}
+.btn-3d:active {
+  transform: translateY(2px) translateZ(0);
+  box-shadow:
+    0 1px 0 0 rgba(13, 148, 136, 0.6),
+    0 2px 4px -2px rgba(13, 148, 136, 0.3);
+}
+
+/* White 3D button variant */
+.btn-3d-white {
+  transition: all 0.15s ease;
+  transform: translateY(0) translateZ(0);
+  box-shadow:
+    0 4px 0 0 rgba(200, 200, 200, 0.8),
+    0 8px 16px -4px rgba(0, 0, 0, 0.15);
+}
+.btn-3d-white:hover {
+  transform: translateY(-2px) translateZ(0);
+  box-shadow:
+    0 6px 0 0 rgba(200, 200, 200, 0.8),
+    0 12px 20px -4px rgba(0, 0, 0, 0.2);
+}
+.btn-3d-white:active {
+  transform: translateY(2px) translateZ(0);
+  box-shadow:
+    0 1px 0 0 rgba(200, 200, 200, 0.8),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+/* Magnetic hover effect for gallery */
+.magnetic-hover {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 3D border glow animation */
+@keyframes border-glow-3d {
+  0%, 100% {
+    box-shadow:
+      0 0 5px rgba(13, 148, 136, 0.1),
+      inset 0 0 5px rgba(13, 148, 136, 0.05);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(13, 148, 136, 0.3),
+      inset 0 0 10px rgba(13, 148, 136, 0.1);
+  }
+}
+
+.animate-border-glow-3d {
+  animation: border-glow-3d 3s ease-in-out infinite;
+}

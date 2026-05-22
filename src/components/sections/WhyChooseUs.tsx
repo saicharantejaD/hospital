@@ -12,6 +12,7 @@ import {
   BadgeCheck,
   HandHeart,
 } from "lucide-react";
+import { useTilt3D } from "@/hooks/use-tilt-3d";
 
 const features = [
   {
@@ -64,6 +65,47 @@ const features = [
   },
 ];
 
+function FeatureCard({ feature, index, isInView }: { feature: typeof features[0]; index: number; isInView: boolean }) {
+  const tilt = useTilt3D({ maxTilt: 12, scale: 1.05, speed: 300 });
+
+  return (
+    <motion.div
+      key={feature.title}
+      className="perspective-1500"
+      initial={{ opacity: 0, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, delay: index * 0.08 }}
+    >
+      <div
+        className="group p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-gray-100 bg-white shadow-3d-hover card-3d-glow h-full"
+        style={tilt.style}
+        onMouseMove={tilt.onMouseMove}
+        onMouseEnter={tilt.onMouseEnter}
+        onMouseLeave={tilt.onMouseLeave}
+      >
+        <div
+          className="w-10 h-10 sm:w-14 sm:h-14 bg-teal-100 group-hover:bg-teal-600 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3"
+          style={{ transformStyle: "preserve-3d", transform: "translateZ(30px)" }}
+        >
+          <feature.icon className="w-5 h-5 sm:w-7 sm:h-7 text-teal-600 group-hover:text-white transition-all duration-300 group-hover:scale-110" />
+        </div>
+        <h3
+          className="font-bold text-gray-900 mb-1.5 sm:mb-2 font-[family-name:var(--font-inter)] text-xs sm:text-sm group-hover:text-teal-700 transition-colors"
+          style={{ transformStyle: "preserve-3d", transform: "translateZ(20px)" }}
+        >
+          {feature.title}
+        </h3>
+        <p
+          className="text-gray-500 text-[10px] sm:text-sm leading-relaxed hidden sm:block group-hover:text-gray-600 transition-colors"
+          style={{ transformStyle: "preserve-3d", transform: "translateZ(10px)" }}
+        >
+          {feature.description}
+        </p>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function WhyChooseUs() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -91,26 +133,10 @@ export default function WhyChooseUs() {
           </p>
         </motion.div>
 
-        {/* Features Grid */}
+        {/* Features Grid with 3D Tilt */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              className="group p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-gray-100 hover:border-teal-200 bg-white hover:bg-teal-50/30 transition-all duration-300 hover:shadow-lg"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-            >
-              <div className="w-10 h-10 sm:w-14 sm:h-14 bg-teal-100 group-hover:bg-teal-600 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-300">
-                <feature.icon className="w-5 h-5 sm:w-7 sm:h-7 text-teal-600 group-hover:text-white transition-colors duration-300" />
-              </div>
-              <h3 className="font-bold text-gray-900 mb-1.5 sm:mb-2 font-[family-name:var(--font-inter)] text-xs sm:text-sm">
-                {feature.title}
-              </h3>
-              <p className="text-gray-500 text-[10px] sm:text-sm leading-relaxed hidden sm:block">
-                {feature.description}
-              </p>
-            </motion.div>
+            <FeatureCard key={feature.title} feature={feature} index={index} isInView={isInView} />
           ))}
         </div>
       </div>
