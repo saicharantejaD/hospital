@@ -119,18 +119,18 @@ export default function Hero() {
 
           {/* Right side - Doctor Image */}
           <motion.div
-            className="hidden lg:flex justify-center items-center"
+            className="flex justify-center items-center"
             initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
           >
-            <div className="relative w-full max-w-[480px] xl:max-w-[520px]">
+            <div className="relative w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[480px] xl:max-w-[520px]">
               {/* Glow behind doctor */}
               <div className="absolute inset-0 bg-teal-400/20 rounded-full blur-3xl scale-75" />
 
               {/* Decorative ring */}
               <motion.div
-                className="absolute -inset-4 xl:-inset-6 rounded-full border-2 border-dashed border-teal-300/20"
+                className="absolute -inset-3 sm:-inset-4 xl:-inset-6 rounded-full border-2 border-dashed border-teal-300/20"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
               />
@@ -150,24 +150,24 @@ export default function Hero() {
 
               {/* Floating badge - Top Right */}
               <motion.div
-                className="absolute top-8 -right-2 xl:top-12 xl:right-0 bg-white rounded-2xl shadow-2xl p-3 xl:p-4 flex items-center gap-2 xl:gap-3"
+                className="absolute top-4 -right-1 sm:top-8 sm:-right-2 xl:top-12 xl:right-0 bg-white rounded-xl sm:rounded-2xl shadow-2xl p-2 sm:p-3 xl:p-4 flex items-center gap-1.5 sm:gap-2 xl:gap-3"
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <div className="w-8 xl:w-10 h-8 xl:h-10 bg-teal-100 rounded-full flex items-center justify-center">
-                  <Calendar className="w-4 xl:w-5 h-4 xl:h-5 text-teal-600" />
+                <div className="w-6 h-6 sm:w-8 xl:w-10 sm:h-8 xl:h-10 bg-teal-100 rounded-full flex items-center justify-center">
+                  <Calendar className="w-3 h-3 sm:w-4 xl:w-5 sm:h-4 xl:h-5 text-teal-600" />
                 </div>
                 <div>
-                  <p className="text-xs xl:text-sm font-semibold text-gray-800">
+                  <p className="text-[10px] sm:text-xs xl:text-sm font-semibold text-gray-800">
                     Easy Booking
                   </p>
-                  <p className="text-[10px] xl:text-xs text-gray-500">Schedule online</p>
+                  <p className="text-[8px] sm:text-[10px] xl:text-xs text-gray-500">Schedule online</p>
                 </div>
               </motion.div>
 
               {/* Floating badge - Bottom Left */}
               <motion.div
-                className="absolute bottom-16 -left-2 xl:bottom-20 xl:left-0 bg-white rounded-2xl shadow-2xl p-3 xl:p-4 flex items-center gap-2 xl:gap-3"
+                className="absolute bottom-10 -left-1 sm:bottom-16 sm:-left-2 xl:bottom-20 xl:left-0 bg-white rounded-xl sm:rounded-2xl shadow-2xl p-2 sm:p-3 xl:p-4 flex items-center gap-1.5 sm:gap-2 xl:gap-3"
                 animate={{ y: [0, 8, 0] }}
                 transition={{
                   duration: 3,
@@ -176,20 +176,20 @@ export default function Hero() {
                   delay: 1,
                 }}
               >
-                <div className="w-8 xl:w-10 h-8 xl:h-10 bg-amber-100 rounded-full flex items-center justify-center">
-                  <Star className="w-4 xl:w-5 h-4 xl:h-5 text-amber-500 fill-amber-500" />
+                <div className="w-6 h-6 sm:w-8 xl:w-10 sm:h-8 xl:h-10 bg-amber-100 rounded-full flex items-center justify-center">
+                  <Star className="w-3 h-3 sm:w-4 xl:w-5 sm:h-4 xl:h-5 text-amber-500 fill-amber-500" />
                 </div>
                 <div>
-                  <p className="text-xs xl:text-sm font-semibold text-gray-800">
+                  <p className="text-[10px] sm:text-xs xl:text-sm font-semibold text-gray-800">
                     4.9 Rating
                   </p>
-                  <p className="text-[10px] xl:text-xs text-gray-500">Google Reviews</p>
+                  <p className="text-[8px] sm:text-[10px] xl:text-xs text-gray-500">Google Reviews</p>
                 </div>
               </motion.div>
 
-              {/* Floating badge - Middle Right */}
+              {/* Floating badge - Middle Right (hidden on small) */}
               <motion.div
-                className="absolute top-1/2 -right-4 xl:-right-6 -translate-y-1/2 bg-white rounded-2xl shadow-2xl p-3 xl:p-4 flex items-center gap-2 xl:gap-3"
+                className="hidden sm:flex absolute top-1/2 -right-2 xl:-right-6 -translate-y-1/2 bg-white rounded-2xl shadow-2xl p-3 xl:p-4 items-center gap-2 xl:gap-3"
                 animate={{ x: [0, 6, 0] }}
                 transition={{
                   duration: 4,
@@ -209,9 +209,9 @@ export default function Hero() {
                 </div>
               </motion.div>
 
-              {/* Floating badge - Bottom Right */}
+              {/* Floating badge - Bottom Right (hidden on small) */}
               <motion.div
-                className="absolute bottom-4 -right-2 xl:bottom-4 xl:right-2 bg-teal-600 rounded-2xl shadow-2xl p-3 xl:p-4 text-white"
+                className="hidden sm:flex absolute bottom-4 -right-1 xl:bottom-4 xl:right-2 bg-teal-600 rounded-2xl shadow-2xl p-3 xl:p-4 text-white items-center gap-2 xl:gap-3"
                 animate={{ y: [0, -6, 0] }}
                 transition={{
                   duration: 3.5,
@@ -220,14 +220,12 @@ export default function Hero() {
                   delay: 1.5,
                 }}
               >
-                <div className="flex items-center gap-2 xl:gap-3">
-                  <Clock className="w-4 xl:w-5 h-4 xl:h-5 text-teal-200" />
-                  <div>
-                    <p className="text-xs xl:text-sm font-semibold">
-                      24/7 Available
-                    </p>
-                    <p className="text-[10px] xl:text-xs text-teal-200">Emergency Support</p>
-                  </div>
+                <Clock className="w-4 xl:w-5 h-4 xl:h-5 text-teal-200" />
+                <div>
+                  <p className="text-xs xl:text-sm font-semibold">
+                    24/7 Available
+                  </p>
+                  <p className="text-[10px] xl:text-xs text-teal-200">Emergency Support</p>
                 </div>
               </motion.div>
             </div>
