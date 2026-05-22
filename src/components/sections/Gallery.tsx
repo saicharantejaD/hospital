@@ -3,44 +3,101 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { X } from "lucide-react";
+import { X, Stethoscope, Heart, Syringe, Microscope, UserRound, Building2 } from "lucide-react";
 
 const galleryImages = [
+  // Doctors
   {
-    src: "/images/about-image.png",
-    alt: "Sharvex Health Care - Our Medical Team",
-    category: "team",
+    src: "/images/doctor1.png",
+    alt: "Dr. Ramesh Kumar - Senior Consultant Physician",
+    category: "doctors",
+    info: "MBBS, MD (General Medicine) | 20+ Years Experience",
+    icon: Stethoscope,
+  },
+  {
+    src: "/images/doctor2.png",
+    alt: "Dr. Priya Sharma - Gynecologist & Obstetrician",
+    category: "doctors",
+    info: "MBBS, MS (OBG) | 15+ Years Experience",
+    icon: Heart,
+  },
+  {
+    src: "/images/doctor3.png",
+    alt: "Dr. Suresh Reddy - Pediatrician",
+    category: "doctors",
+    info: "MBBS, MD (Pediatrics) | 12+ Years Experience",
+    icon: UserRound,
+  },
+  {
+    src: "/images/doctor4.png",
+    alt: "Dr. Anitha Rao - General & Laparoscopic Surgeon",
+    category: "doctors",
+    info: "MBBS, MS (General Surgery) | 10+ Years Experience",
+    icon: Syringe,
+  },
+  {
+    src: "/images/doctor5.png",
+    alt: "Dr. Venkat Prasad - Senior Consultant",
+    category: "doctors",
+    info: "MBBS, DNB (Family Medicine) | 18+ Years Experience",
+    icon: Stethoscope,
+  },
+  {
+    src: "/images/doctor-team.png",
+    alt: "Our Expert Medical Team",
+    category: "doctors",
+    info: "Team of Board-Certified Specialists",
+    icon: UserRound,
+  },
+  // Facility
+  {
+    src: "/images/facility1.png",
+    alt: "Modern Clinic Reception & Waiting Area",
+    category: "facility",
+    info: "Comfortable & Hygienic Patient Waiting Area",
+    icon: Building2,
+  },
+  {
+    src: "/images/facility2.png",
+    alt: "Advanced Diagnostic & Ultrasound Center",
+    category: "facility",
+    info: "State-of-the-Art Ultrasound & Lab Facility",
+    icon: Microscope,
   },
   {
     src: "/images/service-general.png",
-    alt: "General Consultation Room",
+    alt: "General Medicine Consultation Room",
     category: "facility",
+    info: "Well-Equipped Consultation Chambers",
+    icon: Building2,
+  },
+  // Services
+  {
+    src: "/images/service-surgery.png",
+    alt: "Advanced Surgical & Operation Theater",
+    category: "services",
+    info: "Modern Operation Theater with Latest Equipment",
+    icon: Syringe,
   },
   {
     src: "/images/service-wellness.png",
-    alt: "Wellness and Preventive Care",
+    alt: "Preventive Health & Wellness Checkup",
     category: "services",
-  },
-  {
-    src: "/images/service-surgery.png",
-    alt: "Advanced Surgical Facility",
-    category: "facility",
-  },
-  {
-    src: "/images/hero-bg.png",
-    alt: "Our Healthcare Team",
-    category: "team",
+    info: "Comprehensive Health Screening Programs",
+    icon: Heart,
   },
   {
     src: "/images/about-image.png",
-    alt: "Patient Consultation",
+    alt: "Personalized Patient Consultation",
     category: "services",
+    info: "One-on-One Dedicated Medical Consultation",
+    icon: Stethoscope,
   },
 ];
 
 const categories = [
   { id: "all", label: "All" },
-  { id: "team", label: "Our Team" },
+  { id: "doctors", label: "Our Doctors" },
   { id: "facility", label: "Facility" },
   { id: "services", label: "Services" },
 ];
@@ -73,8 +130,7 @@ export default function Gallery() {
             Our <span className="gradient-text">Gallery</span>
           </h2>
           <p className="text-gray-600 text-sm sm:text-base lg:text-lg mt-3 sm:mt-4 leading-relaxed">
-            Take a glimpse into our world-class healthcare facility and
-            dedicated medical team.
+            Meet our expert doctors and explore our world-class healthcare facility.
           </p>
         </motion.div>
 
@@ -108,7 +164,7 @@ export default function Gallery() {
               className="group relative rounded-xl sm:rounded-2xl overflow-hidden shadow-lg cursor-pointer aspect-[4/3]"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
+              transition={{ duration: 0.4, delay: index * 0.08 }}
               onClick={() => setSelectedImage(image.src)}
             >
               <Image
@@ -117,9 +173,15 @@ export default function Gallery() {
                 fill
                 className="object-cover group-hover:scale-110 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-teal-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                <p className="text-white font-semibold text-xs sm:text-base">{image.alt}</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-teal-900/70 via-teal-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {/* Icon badge */}
+              <div className="absolute top-2 sm:top-3 right-2 sm:right-3 w-7 h-7 sm:w-9 sm:h-9 bg-white/90 backdrop-blur-sm rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-md">
+                <image.icon className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-teal-600" />
+              </div>
+              {/* Info overlay */}
+              <div className="absolute bottom-0 left-0 right-0 p-2.5 sm:p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <p className="text-white font-semibold text-[10px] sm:text-sm leading-tight">{image.alt}</p>
+                <p className="text-teal-200 text-[8px] sm:text-xs mt-0.5 sm:mt-1">{image.info}</p>
               </div>
             </motion.div>
           ))}
@@ -154,6 +216,17 @@ export default function Gallery() {
               height={800}
               className="w-full h-full object-contain rounded-lg"
             />
+            {/* Show image info in lightbox */}
+            {galleryImages.find((img) => img.src === selectedImage) && (
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 sm:p-6 rounded-b-lg">
+                <p className="text-white font-semibold text-sm sm:text-lg">
+                  {galleryImages.find((img) => img.src === selectedImage)?.alt}
+                </p>
+                <p className="text-teal-300 text-xs sm:text-sm mt-1">
+                  {galleryImages.find((img) => img.src === selectedImage)?.info}
+                </p>
+              </div>
+            )}
           </motion.div>
         </motion.div>
       )}

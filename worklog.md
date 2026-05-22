@@ -91,3 +91,31 @@ Stage Summary:
 - All navigation uses smooth scroll with offset compensation
 - Lint passes with zero errors
 - Build compiles successfully
+---
+Task ID: 9
+Agent: Main Agent
+Task: Replace images with real Indian doctors and add doctor photos to gallery
+
+Work Log:
+- Generated new hero-bg.png with Indian male doctor in professional hospital setting
+- Generated new about-image.png with Indian female doctor consulting patient
+- Generated new service-general.png with Indian doctor doing general medicine checkup
+- Generated new service-wellness.png with Indian female doctor doing wellness checkup
+- Generated new service-surgery.png with Indian surgeon in operation theater
+- Generated 5 additional Indian doctor portraits: doctor1.png (senior physician), doctor2.png (gynecologist), doctor3.png (pediatrician), doctor4.png (female surgeon), doctor5.png (senior consultant)
+- Generated doctor-team.png with Indian medical team
+- Generated 2 facility images: facility1.png (reception), facility2.png (diagnostic center)
+- Updated Gallery.tsx with 12 images (6 doctors, 3 facility, 3 services)
+- Added doctor info to gallery (name, specialization, qualifications, experience)
+- Added category filter: All, Our Doctors, Facility, Services
+- Added icon badges on gallery cards (Stethoscope, Heart, Syringe, etc.)
+- Added info overlay with doctor name + qualifications on hover
+- Added doctor info in lightbox view
+- Lint passes, dev server returns 200 OK
+
+Stage Summary:
+- All images replaced with Indian doctors in professional settings
+- Gallery expanded from 6 to 12 images with dedicated "Our Doctors" category
+- Each doctor card shows name, specialization, and qualifications
+- Lightbox now shows doctor info overlay
+- Total 13 images in /public/images/ directory
