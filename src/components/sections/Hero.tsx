@@ -86,8 +86,7 @@ export default function Hero() {
               <Button
                 onClick={() => handleScrollTo("#services")}
                 size="lg"
-                variant="outline"
-                className="border-2 border-white/30 text-white hover:bg-white/10 rounded-full px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base font-semibold group"
+                className="bg-white text-teal-700 hover:bg-teal-50 rounded-full px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base font-semibold shadow-2xl shadow-black/20 group transition-all hover:shadow-3xl"
               >
                 Our Services
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
