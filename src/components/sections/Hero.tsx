@@ -7,13 +7,17 @@ import { Phone, Calendar, ArrowRight } from "lucide-react";
 export default function Hero() {
   const handleScrollTo = (href: string) => {
     const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) {
+      const offset = 80;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
   };
 
   return (
     <section
       id="home"
-      className="relative min-h-[90vh] flex items-center overflow-hidden"
+      className="relative min-h-[85vh] sm:min-h-[90vh] flex items-center overflow-hidden"
     >
       {/* Background */}
       <div className="absolute inset-0 z-0">
@@ -27,23 +31,23 @@ export default function Hero() {
         <div className="absolute bottom-20 left-20 w-96 h-96 bg-teal-300/10 rounded-full blur-3xl" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 w-full">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Content */}
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-teal-100 px-4 py-2 rounded-full text-sm font-medium border border-white/20">
+              <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-teal-100 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium border border-white/20">
                 <span className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" />
                 Trusted Healthcare Since 2005
               </span>
             </motion.div>
 
             <motion.h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight font-[family-name:var(--font-inter)]"
+              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight font-[family-name:var(--font-inter)]"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -54,7 +58,7 @@ export default function Hero() {
             </motion.h1>
 
             <motion.p
-              className="text-lg sm:text-xl text-teal-100/90 max-w-lg leading-relaxed"
+              className="text-base sm:text-lg lg:text-xl text-teal-100/90 max-w-lg leading-relaxed"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
@@ -65,7 +69,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col sm:flex-row gap-3 sm:gap-4"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
@@ -73,25 +77,25 @@ export default function Hero() {
               <Button
                 onClick={() => handleScrollTo("#contact")}
                 size="lg"
-                className="bg-white text-teal-700 hover:bg-teal-50 rounded-full px-8 py-6 text-base font-semibold shadow-2xl shadow-black/20 group transition-all hover:shadow-3xl"
+                className="bg-white text-teal-700 hover:bg-teal-50 rounded-full px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base font-semibold shadow-2xl shadow-black/20 group transition-all hover:shadow-3xl"
               >
-                <Calendar className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-2 group-hover:scale-110 transition-transform" />
                 Book an Appointment
               </Button>
               <Button
                 onClick={() => handleScrollTo("#services")}
                 size="lg"
                 variant="outline"
-                className="border-2 border-white/30 text-white hover:bg-white/10 rounded-full px-8 py-6 text-base font-semibold group"
+                className="border-2 border-white/30 text-white hover:bg-white/10 rounded-full px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base font-semibold group"
               >
                 Our Services
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
             </motion.div>
 
             {/* Stats */}
             <motion.div
-              className="grid grid-cols-3 gap-6 pt-4"
+              className="grid grid-cols-3 gap-4 sm:gap-6 pt-2 sm:pt-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 1 }}
@@ -102,10 +106,10 @@ export default function Hero() {
                 { value: "4.9", label: "Google Rating" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-white font-[family-name:var(--font-inter)]">
+                  <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white font-[family-name:var(--font-inter)]">
                     {stat.value}
                   </div>
-                  <div className="text-xs sm:text-sm text-teal-200/80 mt-1">
+                  <div className="text-[10px] sm:text-xs lg:text-sm text-teal-200/80 mt-1">
                     {stat.label}
                   </div>
                 </div>
@@ -122,17 +126,17 @@ export default function Hero() {
           >
             <div className="relative">
               {/* Main circle */}
-              <div className="w-[450px] h-[450px] rounded-full border-2 border-white/10 flex items-center justify-center">
-                <div className="w-[380px] h-[380px] rounded-full border border-white/20 flex items-center justify-center">
-                  <div className="w-[300px] h-[300px] rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <div className="w-[280px] xl:w-[450px] h-[280px] xl:h-[450px] rounded-full border-2 border-white/10 flex items-center justify-center">
+                <div className="w-[240px] xl:w-[380px] h-[240px] xl:h-[380px] rounded-full border border-white/20 flex items-center justify-center">
+                  <div className="w-[200px] xl:w-[300px] h-[200px] xl:h-[300px] rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
                     <div className="text-center">
-                      <Phone className="w-16 h-16 text-teal-300 mx-auto mb-4 animate-pulse-glow rounded-full p-3" />
-                      <p className="text-white font-semibold text-lg">
+                      <Phone className="w-10 xl:w-16 h-10 xl:h-16 text-teal-300 mx-auto mb-4 animate-pulse-glow rounded-full p-2 xl:p-3" />
+                      <p className="text-white font-semibold text-base xl:text-lg">
                         Call Us Now
                       </p>
                       <a
                         href="tel:+918977507427"
-                        className="text-teal-300 text-xl font-bold hover:text-teal-200 transition-colors"
+                        className="text-teal-300 text-lg xl:text-xl font-bold hover:text-teal-200 transition-colors"
                       >
                         +91 89775 07427
                       </a>
@@ -142,23 +146,23 @@ export default function Hero() {
               </div>
               {/* Floating badges */}
               <motion.div
-                className="absolute top-8 right-0 bg-white rounded-2xl shadow-2xl p-4 flex items-center gap-3"
+                className="absolute top-8 right-0 bg-white rounded-2xl shadow-2xl p-3 xl:p-4 flex items-center gap-2 xl:gap-3"
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <div className="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center">
-                  <Calendar className="w-5 h-5 text-teal-600" />
+                <div className="w-8 xl:w-10 h-8 xl:h-10 bg-teal-100 rounded-full flex items-center justify-center">
+                  <Calendar className="w-4 xl:w-5 h-4 xl:h-5 text-teal-600" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-gray-800">
+                  <p className="text-xs xl:text-sm font-semibold text-gray-800">
                     Easy Booking
                   </p>
-                  <p className="text-xs text-gray-500">Schedule online</p>
+                  <p className="text-[10px] xl:text-xs text-gray-500">Schedule online</p>
                 </div>
               </motion.div>
 
               <motion.div
-                className="absolute bottom-8 left-0 bg-white rounded-2xl shadow-2xl p-4 flex items-center gap-3"
+                className="absolute bottom-8 left-0 bg-white rounded-2xl shadow-2xl p-3 xl:p-4 flex items-center gap-2 xl:gap-3"
                 animate={{ y: [0, 8, 0] }}
                 transition={{
                   duration: 3,
@@ -167,9 +171,9 @@ export default function Hero() {
                   delay: 1,
                 }}
               >
-                <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
+                <div className="w-8 xl:w-10 h-8 xl:h-10 bg-amber-100 rounded-full flex items-center justify-center">
                   <svg
-                    className="w-5 h-5 text-amber-500"
+                    className="w-4 xl:w-5 h-4 xl:h-5 text-amber-500"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -177,10 +181,10 @@ export default function Hero() {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-gray-800">
+                  <p className="text-xs xl:text-sm font-semibold text-gray-800">
                     4.9 Rating
                   </p>
-                  <p className="text-xs text-gray-500">Google Reviews</p>
+                  <p className="text-[10px] xl:text-xs text-gray-500">Google Reviews</p>
                 </div>
               </motion.div>
             </div>

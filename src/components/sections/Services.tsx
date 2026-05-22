@@ -54,32 +54,32 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="py-20 lg:py-28 bg-gradient-to-b from-teal-50/50 to-white"
+      className="py-12 sm:py-16 lg:py-28 bg-gradient-to-b from-teal-50/50 to-white"
       ref={ref}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="text-teal-600 font-semibold text-sm tracking-wider uppercase">
+          <span className="text-teal-600 font-semibold text-xs sm:text-sm tracking-wider uppercase">
             Our Services
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 font-[family-name:var(--font-inter)]">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mt-2 sm:mt-3 font-[family-name:var(--font-inter)]">
             Dedicated &{" "}
             <span className="gradient-text">Personalized Care</span>
           </h2>
-          <p className="text-gray-600 text-lg mt-4 leading-relaxed">
+          <p className="text-gray-600 text-sm sm:text-base lg:text-lg mt-3 sm:mt-4 leading-relaxed">
             We offer a comprehensive range of medical services tailored to meet
             your individual health needs with the highest standard of care.
           </p>
         </motion.div>
 
         {/* Service Cards */}
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <motion.div
               key={service.title}
@@ -89,7 +89,7 @@ export default function Services() {
               transition={{ duration: 0.6, delay: index * 0.2 }}
             >
               {/* Image */}
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative h-44 sm:h-52 overflow-hidden">
                 <Image
                   src={service.image}
                   alt={service.title}
@@ -98,28 +98,28 @@ export default function Services() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-teal-900/50 to-transparent" />
                 {/* Icon overlay */}
-                <div className="absolute bottom-4 left-4">
-                  <div className="w-12 h-12 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg">
-                    <service.icon className="w-6 h-6 text-teal-600" />
+                <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg">
+                    <service.icon className="w-5 h-5 sm:w-6 sm:h-6 text-teal-600" />
                   </div>
                 </div>
               </div>
 
               {/* Content */}
-              <div className="p-6 space-y-4">
-                <h3 className="text-xl font-bold text-gray-900 font-[family-name:var(--font-inter)] group-hover:text-teal-700 transition-colors">
+              <div className="p-4 sm:p-6 space-y-3 sm:space-y-4">
+                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-gray-900 font-[family-name:var(--font-inter)] group-hover:text-teal-700 transition-colors">
                   {service.title}
                 </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
+                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
                   {service.description}
                 </p>
 
                 {/* Features */}
-                <div className="space-y-2">
+                <div className="space-y-1.5 sm:space-y-2">
                   {service.features.map((feature) => (
                     <div
                       key={feature}
-                      className="flex items-center gap-2 text-sm text-gray-500"
+                      className="flex items-center gap-2 text-xs sm:text-sm text-gray-500"
                     >
                       <div className="w-1.5 h-1.5 bg-teal-500 rounded-full flex-shrink-0" />
                       {feature}
@@ -132,12 +132,16 @@ export default function Services() {
                   onClick={(e) => {
                     e.preventDefault();
                     const el = document.querySelector("#contact");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                    if (el) {
+                      const offset = 80;
+                      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+                      window.scrollTo({ top, behavior: "smooth" });
+                    }
                   }}
-                  className="inline-flex items-center gap-2 text-teal-600 font-semibold text-sm group/link mt-2 hover:text-teal-700 transition-colors"
+                  className="inline-flex items-center gap-2 text-teal-600 font-semibold text-xs sm:text-sm group/link mt-2 hover:text-teal-700 transition-colors"
                 >
                   Learn More
-                  <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover/link:translate-x-1 transition-transform" />
                 </a>
               </div>
             </motion.div>

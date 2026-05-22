@@ -74,40 +74,40 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="py-20 lg:py-28 bg-gradient-to-b from-teal-50 to-white"
+      className="py-12 sm:py-16 lg:py-28 bg-gradient-to-b from-teal-50 to-white"
       ref={ref}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="text-teal-600 font-semibold text-sm tracking-wider uppercase">
+          <span className="text-teal-600 font-semibold text-xs sm:text-sm tracking-wider uppercase">
             Testimonials
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 font-[family-name:var(--font-inter)]">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mt-2 sm:mt-3 font-[family-name:var(--font-inter)]">
             What Our Patients{" "}
             <span className="gradient-text">Say About Us</span>
           </h2>
 
           {/* Google Rating */}
-          <div className="flex items-center justify-center gap-3 mt-6">
-            <div className="flex items-center gap-1">
+          <div className="flex items-center justify-center gap-2 sm:gap-3 mt-4 sm:mt-6 flex-wrap">
+            <div className="flex items-center gap-0.5 sm:gap-1">
               {[...Array(5)].map((_, i) => (
                 <Star
                   key={i}
-                  className="w-5 h-5 text-amber-400 fill-amber-400"
+                  className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 fill-amber-400"
                 />
               ))}
             </div>
-            <span className="text-gray-600 font-medium">
+            <span className="text-gray-600 font-medium text-sm sm:text-base">
               4.8 Rating on Google
             </span>
             <span className="text-gray-400">|</span>
-            <span className="text-teal-600 font-semibold">103 Reviews</span>
+            <span className="text-teal-600 font-semibold text-sm sm:text-base">103 Reviews</span>
           </div>
         </motion.div>
 
@@ -117,26 +117,26 @@ export default function Testimonials() {
           onMouseEnter={() => setIsAutoPlaying(false)}
           onMouseLeave={() => setIsAutoPlaying(true)}
         >
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {currentTestimonials.map((testimonial, index) => (
               <motion.div
                 key={`${currentPage}-${index}`}
-                className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow relative"
+                className="bg-white rounded-xl sm:rounded-2xl p-5 sm:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow relative"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.15 }}
               >
                 {/* Quote icon */}
-                <div className="absolute top-6 right-6">
-                  <Quote className="w-8 h-8 text-teal-100" />
+                <div className="absolute top-4 sm:top-6 right-4 sm:right-6">
+                  <Quote className="w-6 h-6 sm:w-8 sm:h-8 text-teal-100" />
                 </div>
 
                 {/* Stars */}
-                <div className="flex items-center gap-1 mb-4">
+                <div className="flex items-center gap-0.5 sm:gap-1 mb-3 sm:mb-4">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`w-4 h-4 ${
+                      className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
                         i < testimonial.rating
                           ? "text-amber-400 fill-amber-400"
                           : "text-gray-200"
@@ -146,14 +146,14 @@ export default function Testimonials() {
                 </div>
 
                 {/* Text */}
-                <p className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-4">
+                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 line-clamp-4">
                   {testimonial.text}
                 </p>
 
                 {/* Author */}
-                <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
-                  <div className="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center">
-                    <span className="text-teal-700 font-bold text-sm">
+                <div className="flex items-center gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-gray-100">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 bg-teal-100 rounded-full flex items-center justify-center">
+                    <span className="text-teal-700 font-bold text-xs sm:text-sm">
                       {testimonial.name
                         .split(" ")
                         .map((n) => n[0])
@@ -161,10 +161,10 @@ export default function Testimonials() {
                     </span>
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900 text-sm">
+                    <p className="font-semibold text-gray-900 text-xs sm:text-sm">
                       {testimonial.name}
                     </p>
-                    <p className="text-gray-400 text-xs">{testimonial.date}</p>
+                    <p className="text-gray-400 text-[10px] sm:text-xs">{testimonial.date}</p>
                   </div>
                 </div>
               </motion.div>
@@ -172,23 +172,23 @@ export default function Testimonials() {
           </div>
 
           {/* Navigation */}
-          <div className="flex items-center justify-center gap-4 mt-10">
+          <div className="flex items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
             <button
               onClick={prevPage}
-              className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-teal-50 hover:border-teal-300 transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-teal-50 hover:border-teal-300 transition-colors"
               aria-label="Previous testimonials"
             >
-              <ChevronLeft className="w-5 h-5 text-gray-600" />
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
             </button>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               {Array.from({ length: totalPages }).map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setCurrentPage(i)}
-                  className={`w-2.5 h-2.5 rounded-full transition-all ${
+                  className={`w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full transition-all ${
                     currentPage === i
-                      ? "bg-teal-600 w-8"
+                      ? "bg-teal-600 w-6 sm:w-8"
                       : "bg-gray-300 hover:bg-gray-400"
                   }`}
                   aria-label={`Go to page ${i + 1}`}
@@ -198,10 +198,10 @@ export default function Testimonials() {
 
             <button
               onClick={nextPage}
-              className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-teal-50 hover:border-teal-300 transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-teal-50 hover:border-teal-300 transition-colors"
               aria-label="Next testimonials"
             >
-              <ChevronRight className="w-5 h-5 text-gray-600" />
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
             </button>
           </div>
         </div>

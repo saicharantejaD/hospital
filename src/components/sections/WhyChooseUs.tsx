@@ -69,45 +69,45 @@ export default function WhyChooseUs() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="py-20 lg:py-28 bg-white" ref={ref}>
+    <section className="py-12 sm:py-16 lg:py-28 bg-white" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="text-teal-600 font-semibold text-sm tracking-wider uppercase">
+          <span className="text-teal-600 font-semibold text-xs sm:text-sm tracking-wider uppercase">
             Why Choose Us
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 font-[family-name:var(--font-inter)]">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mt-2 sm:mt-3 font-[family-name:var(--font-inter)]">
             Why Choose{" "}
             <span className="gradient-text">Sharvex Health Care?</span>
           </h2>
-          <p className="text-gray-600 text-lg mt-4 leading-relaxed">
+          <p className="text-gray-600 text-sm sm:text-base lg:text-lg mt-3 sm:mt-4 leading-relaxed">
             We are committed to delivering healthcare that is not just
             effective but also compassionate and personalized.
           </p>
         </motion.div>
 
         {/* Features Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {features.map((feature, index) => (
             <motion.div
               key={feature.title}
-              className="group p-6 rounded-2xl border border-gray-100 hover:border-teal-200 bg-white hover:bg-teal-50/30 transition-all duration-300 hover:shadow-lg"
+              className="group p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-gray-100 hover:border-teal-200 bg-white hover:bg-teal-50/30 transition-all duration-300 hover:shadow-lg"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.08 }}
             >
-              <div className="w-14 h-14 bg-teal-100 group-hover:bg-teal-600 rounded-xl flex items-center justify-center mb-4 transition-colors duration-300">
-                <feature.icon className="w-7 h-7 text-teal-600 group-hover:text-white transition-colors duration-300" />
+              <div className="w-10 h-10 sm:w-14 sm:h-14 bg-teal-100 group-hover:bg-teal-600 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-300">
+                <feature.icon className="w-5 h-5 sm:w-7 sm:h-7 text-teal-600 group-hover:text-white transition-colors duration-300" />
               </div>
-              <h3 className="font-bold text-gray-900 mb-2 font-[family-name:var(--font-inter)] text-sm">
+              <h3 className="font-bold text-gray-900 mb-1.5 sm:mb-2 font-[family-name:var(--font-inter)] text-xs sm:text-sm">
                 {feature.title}
               </h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
+              <p className="text-gray-500 text-[10px] sm:text-sm leading-relaxed hidden sm:block">
                 {feature.description}
               </p>
             </motion.div>

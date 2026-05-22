@@ -10,7 +10,7 @@ export default function CTASection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="py-20 relative overflow-hidden" ref={ref}>
+    <section className="py-12 sm:py-16 lg:py-20 relative overflow-hidden" ref={ref}>
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-r from-teal-700 via-teal-600 to-teal-500" />
       <div className="absolute inset-0 opacity-10">
@@ -24,42 +24,46 @@ export default function CTASection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="space-y-6"
+          className="space-y-4 sm:space-y-6"
         >
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm border border-white/20">
-            <Calendar className="w-4 h-4" />
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm border border-white/20">
+            <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             Book Your Visit Today
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white font-[family-name:var(--font-inter)] leading-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white font-[family-name:var(--font-inter)] leading-tight">
             Your Health is Our <br />
             Top Priority
           </h2>
 
-          <p className="text-teal-100 text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-teal-100 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed">
             Don&apos;t wait for health concerns to escalate. Schedule a
             consultation with our experienced medical team and take the first
             step towards better health.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2 sm:pt-4">
             <Button
               onClick={() => {
                 const el = document.querySelector("#contact");
-                if (el) el.scrollIntoView({ behavior: "smooth" });
+                if (el) {
+                  const offset = 80;
+                  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+                  window.scrollTo({ top, behavior: "smooth" });
+                }
               }}
               size="lg"
-              className="bg-white text-teal-700 hover:bg-teal-50 rounded-full px-8 py-6 text-base font-semibold shadow-2xl group"
+              className="bg-white text-teal-700 hover:bg-teal-50 rounded-full px-6 sm:px-8 py-5 sm:py-6 text-sm sm:text-base font-semibold shadow-2xl group w-full sm:w-auto"
             >
-              <Calendar className="w-5 h-5 mr-2" />
+              <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
               Book Appointment
-              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
             <a
               href="tel:+918977507427"
-              className="inline-flex items-center gap-2 text-white hover:text-teal-200 font-semibold text-lg transition-colors"
+              className="inline-flex items-center gap-2 text-white hover:text-teal-200 font-semibold text-base sm:text-lg transition-colors"
             >
-              <Phone className="w-5 h-5" />
+              <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
               +91 89775 07427
             </a>
           </div>

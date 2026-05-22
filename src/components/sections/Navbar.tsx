@@ -82,7 +82,9 @@ export default function Navbar() {
       closeMobile();
       const el = document.querySelector(href);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+        const offset = 80;
+        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: "smooth" });
       }
     },
     [closeMobile]
@@ -96,14 +98,14 @@ export default function Navbar() {
   return (
     <>
       {/* Top bar */}
-      <div className="bg-teal-700 text-white text-sm py-2 px-4 hidden md:block">
+      <div className="bg-teal-700 text-white text-xs sm:text-sm py-2 px-3 sm:px-4 hidden md:block">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 sm:gap-6">
             <a
               href="tel:+918977507427"
-              className="flex items-center gap-2 hover:text-teal-200 transition-colors"
+              className="flex items-center gap-1.5 sm:gap-2 hover:text-teal-200 transition-colors"
             >
-              <Phone className="w-4 h-4" />
+              <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               +91 89775 07427
             </a>
             <span className="text-teal-300">|</span>
@@ -135,8 +137,8 @@ export default function Navbar() {
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-18 lg:h-20">
             {/* Logo */}
             <a
               href="#home"
@@ -144,14 +146,14 @@ export default function Navbar() {
                 e.preventDefault();
                 handleNavClick("#home");
               }}
-              className="flex items-center gap-3 flex-shrink-0"
+              className="flex items-center gap-2 sm:gap-3 flex-shrink-0"
             >
               <Image
                 src="/logo.png"
                 alt="Sharvex Health Care"
                 width={180}
                 height={50}
-                className="h-12 w-auto object-contain"
+                className="h-9 sm:h-10 lg:h-12 w-auto object-contain"
                 priority
               />
             </a>
@@ -173,7 +175,7 @@ export default function Navbar() {
                       e.preventDefault();
                       handleNavClick(item.href);
                     }}
-                    className={`flex items-center gap-1 px-4 py-2 font-medium transition-colors rounded-lg text-sm relative ${
+                    className={`flex items-center gap-1 px-3 xl:px-4 py-2 font-medium transition-colors rounded-lg text-sm relative ${
                       getIsActive(item.href)
                         ? "text-teal-600 bg-teal-50"
                         : "text-gray-700 hover:text-teal-600 hover:bg-teal-50"
@@ -224,7 +226,7 @@ export default function Navbar() {
               ))}
               <Button
                 onClick={() => handleNavClick("#contact")}
-                className="ml-4 bg-teal-600 hover:bg-teal-700 text-white rounded-full px-6 shadow-lg shadow-teal-200 transition-all hover:shadow-xl hover:shadow-teal-200"
+                className="ml-3 xl:ml-4 bg-teal-600 hover:bg-teal-700 text-white rounded-full px-5 xl:px-6 shadow-lg shadow-teal-200 transition-all hover:shadow-xl hover:shadow-teal-200 text-sm"
               >
                 Book Appointment
               </Button>
@@ -255,7 +257,7 @@ export default function Navbar() {
               transition={{ duration: 0.3 }}
               className="lg:hidden bg-white border-t border-gray-100 overflow-hidden"
             >
-              <div className="px-4 py-4 space-y-1">
+              <div className="px-4 py-4 space-y-1 max-h-[70vh] overflow-y-auto">
                 {navItems.map((item) => (
                   <div key={item.label}>
                     <div className="flex items-center justify-between">
@@ -267,7 +269,7 @@ export default function Navbar() {
                             handleNavClick(item.href);
                           }
                         }}
-                        className={`flex-1 py-3 px-2 font-medium transition-colors ${
+                        className={`flex-1 py-3 px-2 font-medium transition-colors text-sm ${
                           getIsActive(item.href)
                             ? "text-teal-600 bg-teal-50 rounded-lg"
                             : "text-gray-700 hover:text-teal-600"
@@ -323,7 +325,7 @@ export default function Navbar() {
                 <div className="pt-4">
                   <Button
                     onClick={() => handleNavClick("#contact")}
-                    className="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-full py-3 shadow-lg"
+                    className="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-full py-3 shadow-lg text-sm"
                   >
                     Book Appointment
                   </Button>

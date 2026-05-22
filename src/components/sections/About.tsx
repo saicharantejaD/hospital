@@ -11,9 +11,9 @@ export default function About() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" className="py-20 lg:py-28 bg-white" ref={ref}>
+    <section id="about" className="py-12 sm:py-16 lg:py-28 bg-white" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-center">
           {/* Left Image */}
           <motion.div
             className="relative"
@@ -27,45 +27,45 @@ export default function About() {
                 alt="Sharvex Health Care Medical Team"
                 width={600}
                 height={800}
-                className="w-full h-[500px] lg:h-[600px] object-cover"
+                className="w-full h-[300px] sm:h-[400px] lg:h-[600px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-teal-900/30 to-transparent" />
             </div>
             {/* Experience badge */}
             <motion.div
-              className="absolute -bottom-6 -right-6 bg-teal-600 text-white rounded-2xl p-6 shadow-2xl"
+              className="absolute -bottom-4 sm:-bottom-6 -right-2 sm:-right-6 bg-teal-600 text-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-2xl"
               initial={{ opacity: 0, scale: 0.5 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <div className="text-4xl font-bold font-[family-name:var(--font-inter)]">
+              <div className="text-2xl sm:text-4xl font-bold font-[family-name:var(--font-inter)]">
                 20+
               </div>
-              <div className="text-teal-200 text-sm mt-1">Years of</div>
-              <div className="text-teal-200 text-sm">Excellence</div>
+              <div className="text-teal-200 text-xs sm:text-sm mt-1">Years of</div>
+              <div className="text-teal-200 text-xs sm:text-sm">Excellence</div>
             </motion.div>
             {/* Decorative */}
-            <div className="absolute -top-4 -left-4 w-24 h-24 border-2 border-teal-200 rounded-2xl -z-10" />
+            <div className="absolute -top-3 sm:-top-4 -left-3 sm:-left-4 w-16 sm:w-24 h-16 sm:h-24 border-2 border-teal-200 rounded-xl sm:rounded-2xl -z-10" />
           </motion.div>
 
           {/* Right Content */}
           <motion.div
-            className="space-y-6"
+            className="space-y-4 sm:space-y-6"
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <div>
-              <span className="text-teal-600 font-semibold text-sm tracking-wider uppercase">
+              <span className="text-teal-600 font-semibold text-xs sm:text-sm tracking-wider uppercase">
                 About Us
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 font-[family-name:var(--font-inter)] leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mt-2 sm:mt-3 font-[family-name:var(--font-inter)] leading-tight">
                 We Are Committed to{" "}
                 <span className="gradient-text">Excellence</span>
               </h2>
             </div>
 
-            <p className="text-gray-600 text-lg leading-relaxed">
+            <p className="text-gray-600 text-sm sm:text-base lg:text-lg leading-relaxed">
               Sharvex Health Care is a premier healthcare facility with a team of
               senior consultants bringing over 20 years of clinical experience. We
               specialize in providing comprehensive medical services with a
@@ -73,7 +73,7 @@ export default function About() {
               personalized care of the highest standard.
             </p>
 
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
               Our team has trained at reputed institutions and brings expertise in
               advanced medical procedures, diagnostics, and preventive healthcare.
               We are committed to staying at the forefront of medical innovation
@@ -82,7 +82,7 @@ export default function About() {
             </p>
 
             {/* Feature list */}
-            <div className="grid sm:grid-cols-2 gap-4 pt-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 pt-2 sm:pt-4">
               {[
                 {
                   icon: Award,
@@ -101,11 +101,11 @@ export default function About() {
                   text: "24/7 Emergency Support",
                 },
               ].map(({ icon: Icon, text }) => (
-                <div key={text} className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-teal-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-5 h-5 text-teal-600" />
+                <div key={text} className="flex items-center gap-2 sm:gap-3">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 bg-teal-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-teal-600" />
                   </div>
-                  <span className="text-gray-700 font-medium text-sm">
+                  <span className="text-gray-700 font-medium text-xs sm:text-sm">
                     {text}
                   </span>
                 </div>
@@ -115,13 +115,17 @@ export default function About() {
             <Button
               onClick={() => {
                 const el = document.querySelector("#services");
-                if (el) el.scrollIntoView({ behavior: "smooth" });
+                if (el) {
+                  const offset = 80;
+                  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+                  window.scrollTo({ top, behavior: "smooth" });
+                }
               }}
-              className="bg-teal-600 hover:bg-teal-700 text-white rounded-full px-8 py-6 shadow-lg shadow-teal-200 group mt-4"
+              className="bg-teal-600 hover:bg-teal-700 text-white rounded-full px-6 sm:px-8 py-5 sm:py-6 shadow-lg shadow-teal-200 group mt-2 sm:mt-4 text-sm sm:text-base"
               size="lg"
             >
               Read More
-              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
           </motion.div>
         </div>

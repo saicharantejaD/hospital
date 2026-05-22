@@ -26,7 +26,11 @@ const quickLinks = [
 export default function Footer() {
   const handleNavClick = (href: string) => {
     const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) {
+      const offset = 80;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
   };
 
   const scrollToTop = () => {
@@ -36,61 +40,61 @@ export default function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-300 relative">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
           {/* Brand */}
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6 col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
               <Image
                 src="/logo.png"
                 alt="Sharvex Health Care"
                 width={160}
                 height={45}
-                className="h-10 w-auto brightness-0 invert"
+                className="h-8 sm:h-10 w-auto brightness-0 invert"
               />
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
+            <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
               Sharvex Health Care is a premier healthcare facility committed to
               providing comprehensive medical services with personalized
               attention and clinical excellence.
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <a
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors"
+                className="w-9 h-9 sm:w-10 sm:h-10 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors"
                 aria-label="Facebook"
               >
-                <Facebook className="w-5 h-5" />
+                <Facebook className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
               <a
                 href="https://youtube.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors"
+                className="w-9 h-9 sm:w-10 sm:h-10 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors"
                 aria-label="YouTube"
               >
-                <Youtube className="w-5 h-5" />
+                <Youtube className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors"
+                className="w-9 h-9 sm:w-10 sm:h-10 bg-gray-800 hover:bg-teal-600 rounded-lg flex items-center justify-center transition-colors"
                 aria-label="Instagram"
               >
-                <Instagram className="w-5 h-5" />
+                <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
             </div>
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="text-white font-semibold text-lg mb-6 font-[family-name:var(--font-inter)]">
+          <div className="col-span-1">
+            <h3 className="text-white font-semibold text-sm sm:text-lg mb-3 sm:mb-6 font-[family-name:var(--font-inter)]">
               Quick Links
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-2 sm:space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <a
@@ -99,7 +103,7 @@ export default function Footer() {
                       e.preventDefault();
                       handleNavClick(link.href);
                     }}
-                    className="text-gray-400 hover:text-teal-400 transition-colors text-sm flex items-center gap-2 group"
+                    className="text-gray-400 hover:text-teal-400 transition-colors text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 group"
                   >
                     <span className="w-1 h-1 bg-teal-500 rounded-full group-hover:w-2 transition-all" />
                     {link.label}
@@ -110,34 +114,34 @@ export default function Footer() {
           </div>
 
           {/* Contact Info */}
-          <div>
-            <h3 className="text-white font-semibold text-lg mb-6 font-[family-name:var(--font-inter)]">
+          <div className="col-span-1">
+            <h3 className="text-white font-semibold text-sm sm:text-lg mb-3 sm:mb-6 font-[family-name:var(--font-inter)]">
               Contact Info
             </h3>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-teal-400 flex-shrink-0 mt-0.5" />
+            <div className="space-y-3 sm:space-y-4">
+              <div className="flex items-start gap-2 sm:gap-3">
+                <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-teal-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <a
                     href="tel:+918977507427"
-                    className="hover:text-teal-400 transition-colors text-sm"
+                    className="hover:text-teal-400 transition-colors text-xs sm:text-sm"
                   >
                     +91 89775 07427
                   </a>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-teal-400 flex-shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2 sm:gap-3">
+                <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-teal-400 flex-shrink-0 mt-0.5" />
                 <a
                   href="mailto:sharvexhealthcare@gmail.com"
-                  className="hover:text-teal-400 transition-colors text-sm"
+                  className="hover:text-teal-400 transition-colors text-xs sm:text-sm"
                 >
                   sharvexhealthcare@gmail.com
                 </a>
               </div>
-              <div className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-teal-400 flex-shrink-0 mt-0.5" />
-                <div className="text-sm">
+              <div className="flex items-start gap-2 sm:gap-3">
+                <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-teal-400 flex-shrink-0 mt-0.5" />
+                <div className="text-xs sm:text-sm">
                   <p>Mon - Sat: 8 AM - 8 PM</p>
                   <p>Sunday: 8 AM - 2 PM</p>
                 </div>
@@ -146,26 +150,26 @@ export default function Footer() {
           </div>
 
           {/* Locate Us */}
-          <div>
-            <h3 className="text-white font-semibold text-lg mb-6 font-[family-name:var(--font-inter)]">
+          <div className="col-span-2 lg:col-span-1">
+            <h3 className="text-white font-semibold text-sm sm:text-lg mb-3 sm:mb-6 font-[family-name:var(--font-inter)]">
               Locate Us
             </h3>
-            <div className="flex items-start gap-3 mb-6">
-              <MapPin className="w-5 h-5 text-teal-400 flex-shrink-0 mt-0.5" />
-              <p className="text-gray-400 text-sm leading-relaxed">
+            <div className="flex items-start gap-2 sm:gap-3 mb-4 sm:mb-6">
+              <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-teal-400 flex-shrink-0 mt-0.5" />
+              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
                 HUDA Colony, Manjeera Pipeline Road, Chanda Nagar, Hyderabad -
                 500050, Telangana, India
               </p>
             </div>
             {/* Map embed placeholder */}
-            <div className="rounded-xl overflow-hidden border border-gray-700 h-40 bg-gray-800 flex items-center justify-center">
+            <div className="rounded-xl overflow-hidden border border-gray-700 h-32 sm:h-40 bg-gray-800 flex items-center justify-center">
               <a
                 href="https://maps.google.com/?q=Chanda+Nagar+Hyderabad"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-teal-400 hover:text-teal-300 transition-colors text-sm"
+                className="flex items-center gap-2 text-teal-400 hover:text-teal-300 transition-colors text-xs sm:text-sm"
               >
-                <MapPin className="w-4 h-4" />
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 View on Google Maps
               </a>
             </div>
@@ -175,19 +179,19 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm text-center sm:text-left">
-            © {new Date().getFullYear()} Sharvex Health Care. All rights
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+          <p className="text-gray-500 text-[10px] sm:text-xs text-center sm:text-left">
+            &copy; {new Date().getFullYear()} Sharvex Health Care. All rights
             reserved. Made with{" "}
-            <Heart className="w-3 h-3 inline text-red-500 fill-red-500" /> for
+            <Heart className="w-2.5 h-2.5 sm:w-3 sm:h-3 inline text-red-500 fill-red-500" /> for
             better healthcare.
           </p>
           <button
             onClick={scrollToTop}
-            className="w-10 h-10 bg-teal-600 hover:bg-teal-700 rounded-full flex items-center justify-center transition-colors shadow-lg"
+            className="w-9 h-9 sm:w-10 sm:h-10 bg-teal-600 hover:bg-teal-700 rounded-full flex items-center justify-center transition-colors shadow-lg"
             aria-label="Scroll to top"
           >
-            <ArrowUp className="w-5 h-5 text-white" />
+            <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
           </button>
         </div>
       </div>
