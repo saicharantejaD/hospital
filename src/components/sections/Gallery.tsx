@@ -3,7 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { X, Stethoscope, Heart, Syringe, Microscope, UserRound, Building2 } from "lucide-react";
+import { X, Stethoscope, Heart, Syringe, Microscope, UserRound, Building2, Baby, ScanEye } from "lucide-react";
 
 const galleryImages = [
   // Doctors
@@ -26,7 +26,7 @@ const galleryImages = [
     alt: "Dr. Suresh Reddy - Pediatrician",
     category: "doctors",
     info: "MBBS, MD (Pediatrics) | 12+ Years Experience",
-    icon: UserRound,
+    icon: Baby,
   },
   {
     src: "/images/doctor4.png",
@@ -41,6 +41,20 @@ const galleryImages = [
     category: "doctors",
     info: "MBBS, DNB (Family Medicine) | 18+ Years Experience",
     icon: Stethoscope,
+  },
+  {
+    src: "/images/doctor6.png",
+    alt: "Dr. Arvind Krishnan - Dermatologist",
+    category: "doctors",
+    info: "MBBS, MD (Dermatology) | 14+ Years Experience",
+    icon: ScanEye,
+  },
+  {
+    src: "/images/doctor7.png",
+    alt: "Dr. Meena Kumari - Gynecologist & Fertility Specialist",
+    category: "doctors",
+    info: "MBBS, DGO, DNB (OBG) | 16+ Years Experience",
+    icon: Heart,
   },
   {
     src: "/images/doctor-team.png",

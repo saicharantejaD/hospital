@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Star, Quote } from "lucide-react";
 
 const testimonials = [
@@ -10,36 +11,42 @@ const testimonials = [
     date: "2 months ago",
     rating: 5,
     text: "Excellent experience at Sharvex Health Care. The doctors are very patient and thorough in their examination. They explained everything in detail and made me feel comfortable throughout the consultation. Highly recommended!",
+    avatar: "/images/patient1.png",
   },
   {
     name: "Rajesh Kumar",
     date: "3 months ago",
     rating: 5,
     text: "Very professional and caring team. I visited for a general health checkup and was impressed by the thoroughness of the evaluation. The staff is courteous and the facility is well-maintained. Will definitely visit again.",
+    avatar: "/images/patient2.png",
   },
   {
     name: "Anita Desai",
     date: "1 month ago",
     rating: 5,
     text: "The best healthcare experience I have had. Dr. took the time to understand my concerns and provided a comprehensive treatment plan. The follow-up care has been exceptional. Truly a patient-first approach!",
+    avatar: "/images/patient3.png",
   },
   {
     name: "Venkat Rao",
     date: "4 months ago",
     rating: 5,
     text: "I have been a patient at Sharvex Health Care for over 2 years. The quality of care is consistently excellent. The diagnostic services are top-notch and the doctors are very knowledgeable and approachable.",
+    avatar: "/images/patient4.png",
   },
   {
     name: "Lakshmi Narayana",
     date: "2 weeks ago",
     rating: 5,
     text: "Outstanding medical facility! The team handled my emergency with utmost care and professionalism. The post-treatment follow-up was remarkable. I am grateful for their expertise and compassionate care.",
+    avatar: "/images/patient5.png",
   },
   {
     name: "Srinivas Reddy",
     date: "1 month ago",
     rating: 4,
     text: "Great medical center with experienced doctors. The consultation was detailed and the treatment plan was effective. The only suggestion would be to reduce the wait time during peak hours. Otherwise, excellent service!",
+    avatar: "/images/patient6.png",
   },
 ];
 
@@ -152,13 +159,14 @@ export default function Testimonials() {
 
                 {/* Author */}
                 <div className="flex items-center gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-gray-100">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 bg-teal-100 rounded-full flex items-center justify-center">
-                    <span className="text-teal-700 font-bold text-xs sm:text-sm">
-                      {testimonial.name
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")}
-                    </span>
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-teal-100">
+                    <Image
+                      src={testimonial.avatar}
+                      alt={testimonial.name}
+                      width={40}
+                      height={40}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <div>
                     <p className="font-semibold text-gray-900 text-xs sm:text-sm">
